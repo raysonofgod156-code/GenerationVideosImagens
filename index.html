@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grok Style - AI Generator</title>
+    <style>
+        /* Estilo Base - Tema Dark (Grok/X) */
+        :root {
+            --bg-color: #000000;
+            --card-bg: #16181c;
+            --accent-color: #1d9bf0;
+            --text-color: #ffffff;
+            --border-color: #333639;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Header Responsivo */
+        header {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        /* Área de Visualização */
+        #main-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .media-card {
+            width: 100%;
+            max-width: 500px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            display: none; /* Escondido até gerar */
+        }
+
+        #media-content {
+            width: 100%;
+            display: block;
+            background: #222;
+        }
+
+        .status-msg {
+            color: #71767b;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* Footer e Input */
+        footer {
+            padding: 15px;
+            background: var(--bg-color);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .input-area {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid transparent;
+        }
+
+        .input-area:focus-within {
+            border-color: var(--accent-color);
+        }
+
+        textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            resize: none;
+            max-height: 100px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 20px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-generate { background: var(--text-color); color: var(--bg-color); }
+        .btn-download { background: var(--accent-color); color: white; display: none; }
+
+        /* Loader Animation */
+        .loader {
+            border: 4px solid #333;
+            border-top: 4px solid var(--accent-color);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: none;
+            margin: 20px auto;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+<header>AI GENERATOR PRO (GROK MODE)</header>
+
+<div id="main-container">
+    <div id="status" class="status-msg">Aguardando comando via Prompt...</div>
+    <div id="loader" class="loader"></div>
+    
+    <div id="media-card" class="media-card">
+        <div id="media-container"></div>
+        <div style="padding: 10px; text-align: center; font-size: 0.8rem; color: #71767b;">
+            Gerado via IA Engine v3.0
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="input-area">
+        <textarea id="prompt" placeholder="Peça uma imagem ou vídeo..." rows="1"></textarea>
+    </div>
+    
+    <div class="action-buttons">
+        <button class="btn-generate" onclick="generate()">Gerar Agora</button>
+        <button id="download-btn" class="btn-download" onclick="downloadFile()">Baixar Mídia</button>
+    </div>
+</footer>
+
+<script>
+    // Função para simular a IA estilo Grok
+    async function generate() {
+        const promptText = document.getElementById('prompt').value;
+        const status = document.getElementById('status');
+        const loader = document.getElementById('loader');
+        const mediaCard = document.getElementById('media-card');
+        const mediaContainer = document.getElementById('media-container');
+        const downloadBtn = document.getElementById('download-btn');
+
+        if (!promptText) {
+            alert("Por favor, digite um prompt!");
+            return;
+        }
+
+        // Reset de tela
+        status.style.display = 'none';
+        mediaCard.style.display = 'none';
+        downloadBtn.style.display = 'none';
+        loader.style.display = 'block';
+
+        // Simulação de processamento de IA (Aqui você conectaria com a API da Hugging Face ou OpenAI)
+        setTimeout(() => {
+            loader.style.display = 'none';
+            mediaCard.style.display = 'block';
+            downloadBtn.style.display = 'block';
+
+            // Lógica simples: se o prompt tiver a palavra "vídeo", simula um vídeo. Caso contrário, imagem.
+            const isVideo = promptText.toLowerCase().includes('vídeo') || promptText.toLowerCase().includes('video');
+
+            if (isVideo) {
+                // Simulando um vídeo placeholder
+                mediaContainer.innerHTML = `
+                    <video id="media-content" autoplay loop muted>
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    </video>`;
+            } else {
+                // Simulando uma imagem de alta qualidade baseada no prompt
+                const randomId = Math.floor(Math.random() * 1000);
+                mediaContainer.innerHTML = `
+                    <img id="media-content" src="https://picsum.photos/seed/${randomId}/800/1200" alt="AI Generated">`;
+            }
+        }, 3000); // 3 segundos de "processamento"
+    }
+
+    function downloadFile() {
+        const media = document.getElementById('media-content');
+        const link = document.createElement('a');
+        link.href = media.src;
+        link.download = 'ai-generation-grok.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // Ajuste automático do textarea
+    const tx = document.getElementsByTagName("textarea");
+    for (let i = 0; i < tx.length; i++) {
+      tx[i].addEventListener("input", OnInput, false);
+    }
+    function OnInput() {
+      this.style.height = "auto";
+      this.style.height = (this.scrollHeight) + "px";
+    }
+</script>
+
+</body>
+</html>
